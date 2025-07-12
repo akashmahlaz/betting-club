@@ -195,7 +195,7 @@ export const Provider = ({ children }: any) => {
   const contextValue: ContextType = {
     // State
     state,
-    userInfo: state.userInfo,
+    userInfo,
     socket,
     msgData,
     platformLoading,

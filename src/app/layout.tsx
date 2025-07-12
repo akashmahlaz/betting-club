@@ -1,6 +1,8 @@
+"use client";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./globals.scss";
 import { Provider } from "../context";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -15,10 +17,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Aviator Crash Game",
-  description: "Experience the thrill of Aviator crash game",
-};
+
 
 export default function RootLayout({
   children,

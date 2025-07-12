@@ -1,13 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: {
-    turbo: {
-      rules: {
-        '*.unity': {
-          loaders: ['file-loader'],
-          as: '*.js',
-        },
+  turbopack: {
+    rules: {
+      '*.unity': {
+        loaders: ['file-loader'],
+        as: '*.js',
       },
     },
   },
