@@ -33,8 +33,16 @@ export default function WebGLStarter() {
 			let calculatedNum;
 			const getCurrentTime = (e: number) => {
 				currentTime = (Date.now() - startTime) / 1000;
-				// Use same formula as backend
-				calculatedNum = 1 + 0.06 * currentTime + Math.pow((0.06 * currentTime), 2) - Math.pow((0.04 * currentTime), 3) + Math.pow((0.04 * currentTime), 4);
+				// Use same formula as backend with safety checks
+				const rawNum = 1 + 0.06 * currentTime + Math.pow((0.06 * currentTime), 2) - Math.pow((0.04 * currentTime), 3) + Math.pow((0.04 * currentTime), 4);
+				
+				// Cap multiplier at reasonable value and ensure it's not NaN or Infinity
+				calculatedNum = Math.min(Math.max(rawNum, 1.00), 999.99);
+				
+				// Ensure it's always a finite number
+				if (!isFinite(calculatedNum)) {
+					calculatedNum = 1.00;
+				}
 				if (calculatedNum > 2 && e === 2) {
 					setFlag(3);
 				} else if (calculatedNum > 10 && e === 3) {
@@ -48,7 +56,15 @@ export default function WebGLStarter() {
 			}, 20);
 		} else if (GameState === "GAMEEND") {
 			setFlag(5);
-			const finalMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
+			let finalMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
+			
+			// Ensure finite number with reasonable bounds
+			if (!isFinite(finalMultiplier) || finalMultiplier < 1) {
+				finalMultiplier = 1.00;
+			} else if (finalMultiplier > 999.99) {
+				finalMultiplier = 999.99;
+			}
+			
 			setCurrentTarget(finalMultiplier);
 			setTarget(finalMultiplier);
 		} else if (GameState === "BET") {
@@ -114,7 +130,11 @@ export default function WebGLStarter() {
 					<div className={`crashtext ${GameState === "GAMEEND" && "red"}`}>
 						{GameState === "GAMEEND" && <div className="flew-away">FLEW AWAY!</div>}
 						<div>
-							{target - 0.01 >= 1 ? Number(target - 0.01).toFixed(2) : "1.00"} <span className="font-[900]">x</span>
+							{(() => {
+								const displayNum = target - 0.01;
+								const safeNum = isFinite(displayNum) && displayNum >= 1 ? displayNum : 1.00;
+								return Math.min(safeNum, 999.99).toFixed(2);
+							})()} <span className="font-[900]">x</span>
 						</div>
 					</div>
 				)}
