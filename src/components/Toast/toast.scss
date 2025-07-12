@@ -81,7 +81,7 @@
 .alert-win .win:after {
   content: " ";
   position: absolute;
-  background: url(../../assets/images/win-icon.svg) no-repeat;
+  background: url("/images/win-icon.svg") no-repeat;
   width: 31px;
   height: 31px;
   right: 0;
@@ -91,7 +91,7 @@
 .alert-win .win:before {
   content: " ";
   position: absolute;
-  background: url(../../assets/images/win-icon-copy.svg) no-repeat;
+  background: url("/images/win-icon-copy.svg") no-repeat;
   width: 31px;
   height: 31px;
   left: 0;

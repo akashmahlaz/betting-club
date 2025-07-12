@@ -178,7 +178,7 @@
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: url(../../assets/images/enter.svg) no-repeat;
+      background: url("/images/enter.svg") no-repeat;
       background-size: contain;
       height: 16px;
       padding: 0;
@@ -443,8 +443,8 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    --urlImgLike: url(../../assets/images/like.svg);
-    --urlImgLikeH: url(../../assets/images/like-h.svg);
+    --urlImgLike: url("/images/like.svg");
+    --urlImgLikeH: url("/images/like-h.svg");
   }
   .btn-like.active {
     background-image: var(--urlImgLikeH);
