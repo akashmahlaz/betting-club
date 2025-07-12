@@ -28,32 +28,43 @@ export default function WebGLStarter() {
 		let myInterval: NodeJS.Timeout;
 		if (GameState === "PLAYING") {
 			setFlag(2);
-			let startTime = Date.now() - time;
-			let currentTime;
-			let calculatedNum;
-			const getCurrentTime = (e: number) => {
-				currentTime = (Date.now() - startTime) / 1000;
-				// Use same formula as backend with safety checks
-				const rawNum = 1 + 0.06 * currentTime + Math.pow((0.06 * currentTime), 2) - Math.pow((0.04 * currentTime), 3) + Math.pow((0.04 * currentTime), 4);
-				
-				// Cap multiplier at reasonable value and ensure it's not NaN or Infinity
-				calculatedNum = Math.min(Math.max(rawNum, 1.00), 999.99);
-				
-				// Ensure it's always a finite number
-				if (!isFinite(calculatedNum)) {
-					calculatedNum = 1.00;
-				}
-				if (calculatedNum > 2 && e === 2) {
-					setFlag(3);
-				} else if (calculatedNum > 10 && e === 3) {
-					setFlag(4);
-				}
-				setTarget(calculatedNum);
-				setCurrentTarget(calculatedNum);
+			// Use the multiplier from backend instead of calculating locally
+			const backendMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
+			
+			// Ensure finite number with reasonable bounds
+			let displayMultiplier = backendMultiplier;
+			if (!isFinite(displayMultiplier) || displayMultiplier < 1) {
+				displayMultiplier = 1.00;
+			} else if (displayMultiplier > 999.99) {
+				displayMultiplier = 999.99;
 			}
+			
+			// Set flags based on backend multiplier
+			if (displayMultiplier > 2 && currentFlag === 2) {
+				setFlag(3);
+			} else if (displayMultiplier > 10 && currentFlag === 3) {
+				setFlag(4);
+			}
+			
+			setTarget(displayMultiplier);
+			setCurrentTarget(displayMultiplier);
+			
+			// Update display every 50ms to stay in sync with backend
 			myInterval = setInterval(() => {
-				getCurrentTime(currentFlag);
-			}, 20);
+				const currentMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
+				if (isFinite(currentMultiplier) && currentMultiplier >= 1) {
+					const clampedMultiplier = Math.min(currentMultiplier, 999.99);
+					setTarget(clampedMultiplier);
+					setCurrentTarget(clampedMultiplier);
+					
+					// Update flags based on current multiplier for Unity animation phases
+					if (clampedMultiplier > 10 && currentFlag < 4) {
+						setFlag(4);
+					} else if (clampedMultiplier > 2 && currentFlag < 3) {
+						setFlag(3);
+					}
+				}
+			}, 50);
 		} else if (GameState === "GAMEEND") {
 			setFlag(5);
 			let finalMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
@@ -85,16 +96,15 @@ export default function WebGLStarter() {
 			flag, 
 			GameState, 
 			currentNum: typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum,
-			target: target,
-			unityState: unityState
+			target: target
 		});
 		
-		// Send data to Unity even if unityState is not fully ready yet
+		// Send data to Unity - simplified approach like aviator
 		if (myUnityContext) {
+			const currentMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
 			const gameData = {
 				gameState: flag,
-				currentMultiplier: typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum,
-				gamePhase: GameState,
+				currentMultiplier: isFinite(currentMultiplier) ? currentMultiplier : target,
 				target: target
 			};
 			
@@ -109,6 +119,36 @@ export default function WebGLStarter() {
 		}
 		currentFlag = flag;
 	}, [flag, myUnityContext, currentNum, target, GameState]);
+
+	// Continuous Unity updates during playing phase for smooth animation
+	React.useEffect(() => {
+		let unityUpdateInterval: NodeJS.Timeout;
+		
+		if (GameState === "PLAYING" && myUnityContext) {
+			unityUpdateInterval = setInterval(() => {
+				const currentMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
+				if (isFinite(currentMultiplier) && currentMultiplier >= 1) {
+					const gameData = {
+						gameState: flag,
+						currentMultiplier: Math.min(currentMultiplier, 999.99),
+						target: Math.min(currentMultiplier, 999.99)
+					};
+					
+					try {
+						myUnityContext.send("GameManager", "RequestToken", JSON.stringify(gameData));
+					} catch (error) {
+						console.error('❌ Failed to send continuous update to Unity:', error);
+					}
+				}
+			}, 100); // Update Unity every 100ms during playing phase
+		}
+		
+		return () => {
+			if (unityUpdateInterval) {
+				clearInterval(unityUpdateInterval);
+			}
+		};
+	}, [GameState, myUnityContext, currentNum, flag]);
 
 	return (
 		<div className="crash-container">
