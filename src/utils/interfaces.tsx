@@ -1,7 +1,6 @@
 import { UnityContext } from "react-unity-webgl";
 import { Socket } from "socket.io-client";
 
-
 export interface BettedUserType {
     name: string;
     betAmount: number;
@@ -63,7 +62,8 @@ export interface PlayerType {
 }
 
 export interface GameStatusType {
-    currentNum: string;
+    currentNum: number;
+    currentSecondNum: number;
     GameState: string;
     time: number;
 }
@@ -86,7 +86,9 @@ export declare interface GameHistory {
 
 export interface UserStatusType {
     fbetState: boolean;
+    fbetted: boolean;
     sbetState: boolean;
+    sbetted: boolean;
 }
 
 export interface ContextDataType {
@@ -98,6 +100,182 @@ export interface ContextDataType {
     finState: boolean;
     fdeState: boolean;
     fsingle: boolean;
+    fincrease: number;
+    fdecrease: number;
+    fsingleAmount: number;
+    fdefaultBetAmount: number;
+    sautoCashoutState: boolean;
+    sautoCound: number;
+    sincrease: number;
+    sdecrease: number;
+    ssingleAmount: number;
+    sinState: boolean;
+    sdeState: boolean;
+    ssingle: boolean;
+    sdefaultBetAmount: number;
+    myUnityContext: UnityContext;
+    userInfo: UserType;
+}
+
+export interface LoadingType {
+    fLoading: boolean;
+    sLoading: boolean;
+}
+
+export interface ContextType extends GameBetLimit, UserStatusType, GameStatusType {
+    state: ContextDataType;
+    userInfo: UserType;
+    socket: Socket;
+    msgData: MsgUserType[];
+    platformLoading: boolean;
+    msgTab: boolean;
+    errorBackend: boolean;
+    unityState: boolean;
+    unityLoading: boolean;
+    currentProgress: number;
+    globalUserInfo: UserType;
+    bettedUsers: BettedUserType[];
+    previousHand: UserType[];
+    history: number[];
+    rechargeState: boolean;
+    secure: boolean;
+    msgReceived: boolean;
+    myUnityContext: UnityContext;
+    userSeedText: string;
+    currentTarget: number;
+    fLoading: Boolean;
+    setFLoading(attrs: Boolean): void;
+    sLoading: Boolean;
+    setSLoading(attrs: Boolean): void;
+    setCurrentTarget(attrs: number): void;
+    setMsgReceived(attrs: boolean): void;
+    update(attrs: Partial<ContextDataType>): void;
+    updateUserInfo(attrs: Partial<UserType>): void;
+    getMyBets(): void;
+    updateUserBetState(attrs: Partial<UserStatusType>): void;
+    setMsgData(attrs: MsgUserType[]): void;
+    handleGetSeed(): void;
+    handleGetSeedOfRound(attrs: Number): void;
+    handlePlaceBet(): void;
+    toggleMsgTab(): void;
+    handleChangeUserSeed(attrs: string): void;
+}
+
+export interface MsgUserType {
+    _id?: string;
+    userId: string;
+    userName: string;
+    avatar: string;
+    message: string;
+    img: string;
+    likes: number;
+    likesIDs: string[];
+    disLikes: number;
+    disLikesIDs: string[];
+}
+
+export const unityContext = new UnityContext({
+    loaderUrl: "/unity/WebGL.loader.js",
+    dataUrl: "/unity/WebGL.data.unityweb",
+    frameworkUrl: "/unity/WebGL.framework.js.unityweb",
+    codeUrl: "/unity/WebGL.wasm.unityweb",
+});
+
+export const init_state = {
+    myBets: [],
+    width: 1500,
+    seed: "",
+    fautoCashoutState: false,
+    fautoCound: 0,
+    finState: false,
+    fdeState: false,
+    fsingle: false,
+    fincrease: 0,
+    fdecrease: 0,
+    fsingleAmount: 0,
+    fdefaultBetAmount: 20,
+    sautoCashoutState: false,
+    sautoCound: 0,
+    sincrease: 0,
+    sdecrease: 0,
+    ssingleAmount: 0,
+    sinState: false,
+    sdeState: false,
+    ssingle: false,
+    sdefaultBetAmount: 20,
+    myUnityContext: unityContext,
+    userInfo: {
+        balance: 0,
+        userType: false,
+        userId: "",
+        avatar: "",
+        userName: "",
+        ipAddress: "",
+        platform: "desktop",
+        token: '',
+        Session_Token: '',
+        currency: "INR",
+        isSoundEnable: false,
+        isMusicEnable: false,
+        msgVisible: false,
+        f: {
+            auto: false,
+            autocashout: false,
+            betid: '0',
+            betted: false,
+            cashouted: false,
+            cashAmount: 0,
+            betAmount: 20,
+            target: 2,
+        },
+        s: {
+            auto: false,
+            autocashout: false,
+            betid: '0',
+            betted: false,
+            cashouted: false,
+            cashAmount: 0,
+            betAmount: 20,
+            target: 2,
+        },
+    }
+} as ContextDataType;
+
+export const init_userInfo = {
+    balance: 0,
+    userType: false,
+    userId: "",
+    avatar: "",
+    userName: "",
+    ipAddress: "",
+    platform: "desktop",
+    token: '',
+    Session_Token: '',
+    currency: "INR",
+    isSoundEnable: false,
+    isMusicEnable: false,
+    msgVisible: false,
+    f: {
+        auto: false,
+        autocashout: false,
+        betid: '0',
+        betted: false,
+        cashouted: false,
+        cashAmount: 0,
+        betAmount: 20,
+        target: 2,
+    },
+    s: {
+        auto: false,
+        autocashout: false,
+        betid: '0',
+        betted: false,
+        cashouted: false,
+        cashAmount: 0,
+        betAmount: 20,
+        target: 2,
+    },
+} as UserType;
     fincrease: number;
     fdecrease: number;
     fsingleAmount: number;
