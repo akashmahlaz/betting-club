@@ -93,9 +93,9 @@ class CrashGameEngine {
     this.gameTimer = setInterval(() => {
       if (gameState.status !== 'playing') return;
 
-      // Increase multiplier faster for testing
+      // Use proper aviator-style multiplier calculation
       const elapsed = (Date.now() - gameState.startTime) / 1000;
-      gameState.currentMultiplier = 1 + (elapsed * 0.3); // 0.3x per second (3x faster)
+      gameState.currentMultiplier = 1 + 0.06 * elapsed + Math.pow((0.06 * elapsed), 2) - Math.pow((0.04 * elapsed), 3) + Math.pow((0.04 * elapsed), 4);
 
       // Check if crash point reached
       if (gameState.currentMultiplier >= gameState.crashPoint) {

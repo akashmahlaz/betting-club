@@ -241,11 +241,11 @@ export const Provider = ({ children }: any) => {
     fLoading,
     sLoading,
     
-    // Game State
-    currentNum: gameState.currentNum.toString(),
-    currentSecondNum: gameState.currentSecondNum,
-    GameState: gameState.GameState,
-    time: gameState.time,
+    // Game State - Ensure proper number formatting for Unity
+    currentNum: typeof gameState.currentNum === 'number' ? gameState.currentNum.toString() : gameState.currentNum || "1.00",
+    currentSecondNum: typeof gameState.currentSecondNum === 'number' ? gameState.currentSecondNum : parseFloat(gameState.currentSecondNum) || 1.00,
+    GameState: gameState.GameState || "BET",
+    time: gameState.time || Date.now(),
     
     // Bet State
     fbetState: userBetState.fbetState,

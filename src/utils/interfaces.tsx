@@ -150,7 +150,7 @@ export interface ContextType extends GameBetLimit, UserStatusType, GameStatusTyp
     setSLoading(attrs: Boolean): void;
     setCurrentTarget(attrs: Partial<number>): void;
     setMsgReceived(attrs: Partial<boolean>): void;
-    update(attrs: Partial<ContextDataType>);
+    update(attrs: Partial<ContextDataType>): void;
     updateUserInfo(attrs: Partial<UserType>);
     getMyBets();
     updateUserBetState(attrs: Partial<UserStatusType>);
@@ -176,10 +176,10 @@ export interface MsgUserType {
 }
 
 export const unityContext = new UnityContext({
-    loaderUrl: "unity/WebGL.loader.js",
-    dataUrl: "unity/WebGL.data.unityweb",
-    frameworkUrl: "unity/WebGL.framework.js.unityweb",
-    codeUrl: "unity/WebGL.wasm.unityweb",
+    loaderUrl: "unity/AirCrash.loader.js",
+    dataUrl: "unity/AirCrash.data.unityweb",
+    frameworkUrl: "unity/AirCrash.framework.js.unityweb",
+    codeUrl: "unity/AirCrash.wasm.unityweb",
 });
 
 export const init_userInfo = {

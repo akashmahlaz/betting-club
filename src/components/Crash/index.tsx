@@ -30,25 +30,27 @@ export default function WebGLStarter() {
 			setFlag(2);
 			let startTime = Date.now() - time;
 			let currentTime;
-			let currentNum;
+			let calculatedNum;
 			const getCurrentTime = (e: number) => {
 				currentTime = (Date.now() - startTime) / 1000;
-				currentNum = 1 + 0.06 * currentTime + Math.pow((0.06 * currentTime), 2) - Math.pow((0.04 * currentTime), 3) + Math.pow((0.04 * currentTime), 4);
-				if (currentNum > 2 && e === 2) {
+				// Use same formula as backend
+				calculatedNum = 1 + 0.06 * currentTime + Math.pow((0.06 * currentTime), 2) - Math.pow((0.04 * currentTime), 3) + Math.pow((0.04 * currentTime), 4);
+				if (calculatedNum > 2 && e === 2) {
 					setFlag(3);
-				} else if (currentNum > 10 && e === 3) {
+				} else if (calculatedNum > 10 && e === 3) {
 					setFlag(4);
 				}
-				setTarget(currentNum);
-				setCurrentTarget(currentNum);
+				setTarget(calculatedNum);
+				setCurrentTarget(calculatedNum);
 			}
 			myInterval = setInterval(() => {
 				getCurrentTime(currentFlag);
 			}, 20);
 		} else if (GameState === "GAMEEND") {
 			setFlag(5);
-			setCurrentTarget(parseFloat(currentNum));
-			setTarget(parseFloat(currentNum));
+			const finalMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
+			setCurrentTarget(finalMultiplier);
+			setTarget(finalMultiplier);
 		} else if (GameState === "BET") {
 			setFlag(1);
 			let startWaiting = Date.now() - time;
@@ -63,21 +65,34 @@ export default function WebGLStarter() {
 	}, [GameState, time, currentNum])
 
 	React.useEffect(() => {
-		console.log('🎮 Game State Changed:', { GameState, currentNum, time, flag });
-		console.log('🎯 Unity Context:', myUnityContext);
-		console.log('🔗 Unity State:', unityState);
+		console.log('🎮 Sending Unity game state update:', { 
+			flag, 
+			GameState, 
+			currentNum: typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum,
+			target: target,
+			unityState: unityState
+		});
 		
-		const gameData = {
-			gameState: flag,
-			currentMultiplier: typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum,
-			gamePhase: GameState,
-			target: target
-		};
-		
-		console.log('📤 Sending to Unity:', gameData);
-		myUnityContext?.send("GameManager", "RequestToken", JSON.stringify(gameData));
+		// Send data to Unity even if unityState is not fully ready yet
+		if (myUnityContext) {
+			const gameData = {
+				gameState: flag,
+				currentMultiplier: typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum,
+				gamePhase: GameState,
+				target: target
+			};
+			
+			console.log('📤 Sending to Unity GameManager:', gameData);
+			try {
+				myUnityContext.send("GameManager", "RequestToken", JSON.stringify(gameData));
+			} catch (error) {
+				console.error('❌ Failed to send to Unity:', error);
+			}
+		} else {
+			console.warn('⚠️ Unity context not available yet');
+		}
 		currentFlag = flag;
-	}, [flag, myUnityContext, currentNum, target]);
+	}, [flag, myUnityContext, currentNum, target, GameState]);
 
 	return (
 		<div className="crash-container">
