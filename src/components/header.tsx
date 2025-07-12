@@ -1,7 +1,6 @@
 import React from "react";
 
-import logo from "../assets/images/logo.svg";
-import refound from "../assets/images/refund.png";
+// Images moved to public/images/
 import "../index.scss";
 import Context from "../context";
 export default function Header() {
@@ -20,14 +19,14 @@ export default function Header() {
     <div className="header flex-none items-center">
       <div className="header-container">
         <div className="logo-container">
-          <img src={logo} alt="logo" className="logo"></img>
+          <img src="/images/logo.svg" alt="logo" className="logo"></img>
         </div>
         <div className="second-block">
           {state.userInfo.userType &&
             <div className="center" onClick={Refound}>
             REBACK&nbsp;
             <button className="refound">
-              <img width={23} src={refound} alt="refound"></img>
+              <img width={23} src="/images/refund.png" alt="refound"></img>
             </button>
           </div>
           }

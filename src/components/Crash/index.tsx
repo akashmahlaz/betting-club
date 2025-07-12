@@ -3,7 +3,7 @@ import React from "react";
 // import { useCrashContext } from "../Main/context";
 import "./crash.scss";
 import Unity from "react-unity-webgl";
-import propeller from "../../assets/images/propeller.png"
+// Image moved to public/images/propeller.png
 import Context from "../../context";
 
 let currentFlag = 0;
@@ -68,7 +68,7 @@ export default function WebGLStarter() {
 				{GameState === "BET" ? (
 					<div className={`crashtext wait font-9`} >
 						<div className="rotate">
-							<img width={100} height={100} src={propeller} alt="propellar"></img>
+							<img width={100} height={100} src="/images/propeller.png" alt="propellar"></img>
 						</div>
 						<div className="waiting-font">WAITING FOR NEXT ROUND</div>
 						<div className="waiting">

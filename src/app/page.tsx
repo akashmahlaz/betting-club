@@ -5,7 +5,7 @@ import Header from "../components/Header";
 import BetsUsers from "../components/bet-users";
 import Main from "../components/Main";
 import Context from "../context";
-import propeller from "../assets/images/propeller.png";
+// Image moved to public/images/propeller.png
 
 export default function Home() {
   const { unityLoading, currentProgress, rechargeState } =
@@ -17,7 +17,7 @@ export default function Home() {
         <div className="myloading">
           <div className="loading-container">
             <div className="rotation">
-              <Image alt="propeller" src={propeller} />
+              <Image alt="propeller" src="/images/propeller.png" width={100} height={100} />
             </div>
             <div className="waiting">
               <div

@@ -17,7 +17,7 @@ import copy from "copy-to-clipboard";
 import Context from "../../context";
 import axios from "axios";
 import config from "../../config.json";
-import ChatImg from "../../assets/images/chat.svg";
+// Image moved to public/images/chat.svg
 import { displayName, generateRandomString } from "../utils";
 
 const settingItems: { label: string; handleType: string }[] = [
@@ -248,7 +248,7 @@ const Menu = ({ setHowto }) => {
           setMsgReceived(!msgReceived);
         }}
       >
-        <img src={ChatImg} alt="chat section" />
+                        <img src="/images/chat.svg" alt="chat section" />
       </button>
       <div
         className="aviator-dropdown-menu"

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import SettingsMenu from "./SettingsMenu";
 import Context from "../../context";
 
-import logo from "../../assets/images/logo.svg";
+// Image moved to public/images/logo.svg
 import "./header.scss";
 
 export default function Header() {
@@ -19,7 +19,7 @@ export default function Header() {
       <div className="header-container">
         <div className="header-first">
           <div className="logo-container">
-            <img src={logo} alt="logo" className="logo"></img>
+            <img src="/images/logo.svg" alt="logo" className="logo"></img>
           </div>
 
           <button className="howto" onClick={() => setHowto("short")}>
