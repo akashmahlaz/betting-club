@@ -274,7 +274,7 @@ code {
     .help-logo {
       width: 16px;
       height: 16px;
-      background: url("assets/images/help.svg");
+      background: url("/images/help.svg");
       display: inline-block;
       vertical-align: middle;
     }
@@ -331,7 +331,7 @@ code {
       .burger {
         width: 18px;
         height: 100%;
-        background: url(assets/images/burger.svg) no-repeat center center;
+        background: url(/images/burger.svg) no-repeat center center;
       }
     }
   }
@@ -523,12 +523,12 @@ code {
           color: #fff;
           width: 17px;
           height: 16px;
-          background: url(assets/images/history-i.svg) no-repeat center center/contain;
+          background: url(/images/history-i.svg) no-repeat center center/contain;
         }
 
         &:hover {
           .history-i {
-            background: url(assets/images/history-i-hover.svg) no-repeat center center/contain;
+            background: url(/images/history-i-hover.svg) no-repeat center center/contain;
           }
 
           span {
@@ -538,7 +538,7 @@ code {
 
         &.click {
           .history-i {
-            background: url(assets/images/history-i-hover.svg) no-repeat center center/contain;
+            background: url(/images/history-i-hover.svg) no-repeat center center/contain;
           }
 
           span {
@@ -563,7 +563,7 @@ code {
       .user-i {
         width: 12px;
         height: 12px;
-        background: url(assets/images/user.svg) no-repeat center center/contain;
+        background: url(/images/user.svg) no-repeat center center/contain;
         margin-right: 2px;
       }
     }
@@ -698,14 +698,14 @@ code {
           display: flex;
 
           .fairness-i {
-            background: url(./assets/images/provabyfire.svg) no-repeat center center/contain;
+            background: url(/images/provabyfire.svg) no-repeat center center/contain;
             width: 14px;
             height: 16px;
             cursor: pointer;
           }
 
           .share-i {
-            background: url(./assets/images/share.svg) no-repeat center center/contain;
+            background: url(/images/share.svg) no-repeat center center/contain;
             width: 16px;
             height: 14px;
             cursor: pointer;
@@ -861,7 +861,7 @@ code {
       height: 140px;
       border-radius: 20px;
       border: 1px solid #4e4e4e;
-      background: url(./assets/images/rule-1.png);
+      background: url(/images/rule-1.png);
     }
 
     .step-bg-img-2 {
@@ -869,7 +869,7 @@ code {
       height: 140px;
       border-radius: 20px;
       border: 1px solid #4e4e4e;
-      background: url(./assets/images/rul-2.png);
+      background: url(/images/rul-2.png);
     }
 
     .step-bg-img-3 {
@@ -877,12 +877,12 @@ code {
       height: 140px;
       border-radius: 20px;
       border: 1px solid #4e4e4e;
-      background: url(./assets/images/rul-3.png);
+      background: url(/images/rul-3.png);
     }
 
     .step-text {
       margin-top: 10px;
-      background: url(./assets/images/01.svg) no-repeat top left;
+      background: url(/images/01.svg) no-repeat top left;
       background-size: 36px 36px;
       padding-left: 40px;
       min-height: 36px;
@@ -930,14 +930,14 @@ code {
     .list-group-item {
       margin: 0;
       border: 0;
-      background: transparent url(./assets/images/right.svg) no-repeat 0 3px;
+      background: transparent url(/images/right.svg) no-repeat 0 3px;
       padding: 2px 0 2px 14px;
       color: #d2d2d2;
       position: relative;
       display: block;
 
       .icon-fair {
-        background-image: url(./assets/images/provabyfire.svg);
+        background-image: url(/images/provabyfire.svg);
         background-repeat: no-repeat;
         min-width: 14px;
         height: 16px;
@@ -975,7 +975,7 @@ code {
       align-items: center;
 
       .i-fair {
-        background: url("./assets/images/provabyfire.svg") no-repeat center center/contain;
+        background: url("/images/provabyfire.svg") no-repeat center center/contain;
         width: 14px;
         height: 16px;
         margin: 0 4px 0 6px;
@@ -994,7 +994,7 @@ code {
     height: 14px;
 
     .i-logo {
-      background: url(./assets/images/i-logo.svg) no-repeat center center/contain;
+      background: url(/images/i-logo.svg) no-repeat center center/contain;
       width: 34px;
       height: 14px;
       margin-left: 4px;

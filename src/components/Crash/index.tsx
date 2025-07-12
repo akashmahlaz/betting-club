@@ -2,7 +2,12 @@
 import React from "react";
 // import { useCrashContext } from "../Main/context";
 import "./crash.scss";
-import Unity from "react-unity-webgl";
+import dynamic from "next/dynamic";
+
+const Unity = dynamic(() => import("react-unity-webgl"), {
+  ssr: false,
+  loading: () => <div>Loading Unity...</div>
+});
 // Image moved to public/images/propeller.png
 import { Context } from "@/context";
 

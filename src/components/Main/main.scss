@@ -102,11 +102,11 @@ $btn-color: linear-gradient (90deg, rgb(43, 35, 87) 0%, rgb(43, 35, 87) 100%);
 
             &:hover {
               .history-icon {
-                background: url(../../assets/images/history-i-hover.svg) no-repeat center center/contain;
+                background: url(/images/history-i-hover.svg) no-repeat center center/contain;
               }
 
               .dd-icon {
-                background: url(../../assets/images/dd-hover.svg) no-repeat center center/contain;
+                background: url(/images/dd-hover.svg) no-repeat center center/contain;
               }
             }
 

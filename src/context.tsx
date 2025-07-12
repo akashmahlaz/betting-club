@@ -33,11 +33,20 @@ export interface PlayerType {
 
 const Context = React.createContext<ContextType>(null!);
 
-const socket: Socket = io(config.wss);
+// Initialize socket only on client side
+let socket: Socket;
+if (typeof window !== "undefined") {
+  socket = io(config.wss);
+} else {
+  // Dummy socket for SSR
+  socket = {} as Socket;
+}
 
 export const callCashOut = (at: number, index: "f" | "s") => {
-  let data = { type: index, endTarget: at };
-  socket.emit("cashOut", data);
+  if (typeof window !== "undefined" && socket) {
+    let data = { type: index, endTarget: at };
+    socket.emit("cashOut", data);
+  }
 };
 
 let fIncreaseAmount = 0;
@@ -117,31 +126,33 @@ export const Provider = ({ children }: any) => {
 
   // Unity Context Setup
   React.useEffect(function () {
-    sharedUnityContext.on("GameController", function (message) {
-      if (message === "Ready") {
-        setUnity({
-          currentProgress: 100,
-          unityLoading: true,
-          unityState: true,
-        });
-      }
-    });
-    
-    sharedUnityContext.on("progress", (progression) => {
-      const currentProgress = progression * 100;
-      if (progression === 1) {
-        setUnity({ currentProgress, unityLoading: true, unityState: true });
-      } else {
-        setUnity({ currentProgress, unityLoading: false, unityState: false });
-      }
-    });
-    
-    return () => sharedUnityContext.removeAllEventListeners();
+    if (typeof window !== "undefined") {
+      sharedUnityContext.on("GameController", function (message) {
+        if (message === "Ready") {
+          setUnity({
+            currentProgress: 100,
+            unityLoading: true,
+            unityState: true,
+          });
+        }
+      });
+      
+      sharedUnityContext.on("progress", (progression) => {
+        const currentProgress = progression * 100;
+        if (progression === 1) {
+          setUnity({ currentProgress, unityLoading: true, unityState: true });
+        } else {
+          setUnity({ currentProgress, unityLoading: false, unityState: false });
+        }
+      });
+      
+      return () => sharedUnityContext.removeAllEventListeners();
+    }
   }, []);
 
   // Socket.io Setup
   React.useEffect(() => {
-    if (!token) return;
+    if (!token || typeof window === "undefined") return;
 
     socket.on("connect", () => {
       socket.emit("enterRoom", { token });
