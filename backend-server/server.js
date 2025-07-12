@@ -9,7 +9,12 @@ const server = http.createServer(app);
 
 // Configure CORS for both Express and Socket.IO
 const corsOptions = {
-  origin: ["http://localhost:3000", "https://your-frontend-domain.vercel.app"],
+  origin: [
+    "http://localhost:3000", 
+    "http://localhost:3001",
+    "https://your-vercel-frontend-url.vercel.app", // Replace with your actual Vercel URL
+    process.env.FRONTEND_URL // Add environment variable for production
+  ].filter(Boolean), // Remove undefined values
   methods: ["GET", "POST"],
   credentials: true
 };
