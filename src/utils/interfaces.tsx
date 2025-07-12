@@ -9,6 +9,7 @@ export interface BettedUserType {
     cashouted: boolean;
     target: number;
     img: string;
+    avatar?: string;
 }
 
 export interface BetResults {
@@ -83,6 +84,7 @@ export declare interface GameHistory {
     createdAt: string;
     flyAway: number;
     flyDetailID: number;
+    date: number;
 }
 
 export interface UserStatusType {
@@ -93,6 +95,7 @@ export interface UserStatusType {
 }
 
 export interface ContextDataType {
+    [key: string]: any; // Allow dynamic property access
     myBets: GameHistory[];
     width: number;
     seed: string;
@@ -151,15 +154,15 @@ export interface ContextType extends GameBetLimit, UserStatusType, GameStatusTyp
     setCurrentTarget(attrs: Partial<number>): void;
     setMsgReceived(attrs: Partial<boolean>): void;
     update(attrs: Partial<ContextDataType>): void;
-    updateUserInfo(attrs: Partial<UserType>);
-    getMyBets();
-    updateUserBetState(attrs: Partial<UserStatusType>);
-    setMsgData(attrs: MsgUserType[]);
-    handleGetSeed();
-    handleGetSeedOfRound(attrs: Number);
-    handlePlaceBet();
-    toggleMsgTab();
-    handleChangeUserSeed(attrs: Partial<string>);
+    updateUserInfo(attrs: Partial<UserType>): void;
+    getMyBets(): void;
+    updateUserBetState(attrs: Partial<UserStatusType>): void;
+    setMsgData(attrs: MsgUserType[]): void;
+    handleGetSeed(): void;
+    handleGetSeedOfRound(attrs: Number): Promise<{ createdAt: string; serverSeed: string; seedOfUsers: { seed: string }[] }> | { createdAt: string; serverSeed: string; seedOfUsers: { seed: string }[] };
+    handlePlaceBet(): void;
+    toggleMsgTab(): void;
+    handleChangeUserSeed(attrs: Partial<string>): void;
 }
 
 export interface MsgUserType {

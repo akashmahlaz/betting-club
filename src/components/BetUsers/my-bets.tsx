@@ -13,7 +13,7 @@ const MyBets = () => {
     flyDetailId: ''
   });
 
-  const handleGetSeed = async (flyDetailId) => {
+  const handleGetSeed = async (flyDetailId: string) => {
     setModalParam({
       modalState: true,
       flyDetailId
@@ -88,7 +88,7 @@ const MyBets = () => {
                     : ""}
                 </div>
                 <div className="tools">
-                  <div onClick={() => handleGetSeed(user.flyDetailID)} className="fairness-i"></div>
+                  <div onClick={() => handleGetSeed(user.flyDetailID.toString())} className="fairness-i"></div>
                   <div className="share-i" onClick={() => { copy(`${user.flyDetailID}`); toast.success('Copied for Fly ID!') }}></div>
                 </div>
               </div>

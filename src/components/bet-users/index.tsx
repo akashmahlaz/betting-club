@@ -22,7 +22,7 @@ export default function BetsUsers() {
     { type: "top", value: "Top" },
   ];
 
-  const getData = (e) => {
+  const getData = (e: string) => {
     if (e === "myBet") getMyBets();
   };
 
@@ -57,7 +57,7 @@ export default function BetsUsers() {
         </div>
         <div className="data-list">
           {headerType === "all" ? (
-            <AllData setPre={setPre} pre={pre} allData={allData} />
+            <AllData setPre={setPre} pre={pre} allData={allData as BettedUserType[]} />
           ) : headerType === "my" ? (
             <MyBets />
           ) : (

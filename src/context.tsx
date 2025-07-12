@@ -276,6 +276,11 @@ export const Provider = ({ children }: any) => {
     },
     handleGetSeedOfRound: (attrs: Number) => {
       // Implementation for getting seed of specific round
+      return {
+        createdAt: new Date().toISOString(),
+        serverSeed: "sample_server_seed",
+        seedOfUsers: [{ seed: "sample_user_seed" }]
+      };
     },
     handlePlaceBet: () => {
       // Implementation for placing bet

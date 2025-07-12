@@ -55,7 +55,7 @@ export default function PerfectLiveChat() {
     }
   };
 
-  const handleChooseGif = (item) => {
+  const handleChooseGif = (item: any) => {
     let gif: any = { ...item };
     if (item) {
       socket.emit("sendMsg", { msgType: "gif", msgContent: gif.url, userInfo: userInfo });
@@ -66,7 +66,7 @@ export default function PerfectLiveChat() {
     setGifPicker(false);
   };
 
-  const handleEmojiSelect = (emoji) => {
+  const handleEmojiSelect = (emoji: any) => {
     setMsgContent(`${msgContent}${emoji.native}`);
   };
 
@@ -205,7 +205,7 @@ export default function PerfectLiveChat() {
                 emojiSize={20}
                 perLine={8}
                 data={data}
-                onEmojiSelect={(emoji) => handleEmojiSelect(emoji)}
+                onEmojiSelect={(emoji: any) => handleEmojiSelect(emoji)}
               />
             </div>
           )}

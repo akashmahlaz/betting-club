@@ -35,7 +35,7 @@ const settingItems: { label: string; handleType: string }[] = [
   },
 ];
 
-const Menu = ({ setHowto }) => {
+const Menu = ({ setHowto }: { setHowto: any }) => {
   const {
     state,
     minBet,
@@ -102,7 +102,7 @@ const Menu = ({ setHowto }) => {
   };
 
   const handleToggleSound = useCallback(
-    async (checked) => {
+    async (checked: boolean) => {
       let takeOffAudioEle: any = document.getElementById("takeOffAudio");
       let flewAwayAudioEle: any = document.getElementById("flewAwayAudio");
       if (checked === false) {
@@ -134,7 +134,7 @@ const Menu = ({ setHowto }) => {
   );
 
   const handleToggleMusic = useCallback(
-    async (checked) => {
+    async (checked: boolean) => {
       try {
         await axios.post(
           `${process.env.REACT_APP_DEVELOPMENT === "true"

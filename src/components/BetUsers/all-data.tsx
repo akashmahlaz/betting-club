@@ -7,7 +7,7 @@ import { binaryToFloat } from "../utils";
 interface AllDataProps {
   pre: boolean;
   setPre: React.Dispatch<React.SetStateAction<boolean>>;
-  allData: UserType[] | BettedUserType[];
+  allData: BettedUserType[];
 }
 
 const AllData = ({ pre, setPre, allData }: AllDataProps) => {
@@ -83,24 +83,24 @@ const AllData = ({ pre, setPre, allData }: AllDataProps) => {
                 )}
                 <div className="username">{displayName(user.name)}</div>
               </div>
-              <div className="bet">{binaryToFloat(user.betAmount).toFixed(2)}</div>
+              <div className="bet">{binaryToFloat(user.betAmount.toString()).toFixed(2)}</div>
               {user.cashouted && (
                 <div className="multiplier-block">
                   <div
-                    className={`bubble font-weight-bold opacity-${100 - 2 * key} ${binaryToFloat(user.target) < 2
+                    className={`bubble font-weight-bold opacity-${100 - 2 * key} ${binaryToFloat(user.target.toString()) < 2
                       ? "blue"
-                      : binaryToFloat(user.target) < 10
+                      : binaryToFloat(user.target.toString()) < 10
                         ? "purple"
                         : "big"
                       }`}
                   >
-                    {binaryToFloat(user.target).toFixed(2)}x
+                    {binaryToFloat(user.target.toString()).toFixed(2)}x
                   </div>
                 </div>
               )}
               <div className="cash-out">
-                {binaryToFloat(user.cashOut) > 0
-                  ? binaryToFloat(user.cashOut).toFixed(2)
+                {binaryToFloat(user.cashOut.toString()) > 0
+                  ? binaryToFloat(user.cashOut.toString()).toFixed(2)
                   : ""}
               </div>
             </div>
