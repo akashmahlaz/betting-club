@@ -155,10 +155,18 @@ export const Provider = ({ children }: any) => {
 
   // Socket.io Setup
   React.useEffect(() => {
-    if (!token || typeof window === "undefined") return;
+    if (typeof window === "undefined") return;
 
+    console.log('🔌 Main Context connecting to socket...');
+    
     socket.on("connect", () => {
-      socket.emit("enterRoom", { token });
+      console.log('✅ Main Context socket connected!');
+      // Remove token requirement for demo
+      // socket.emit("enterRoom", { token });
+    });
+
+    socket.on("disconnect", () => {
+      console.log('❌ Main Context socket disconnected');
     });
 
     socket.on("bettedUserInfo", (bettedUsers: BettedUserType[]) => {
@@ -187,6 +195,7 @@ export const Provider = ({ children }: any) => {
     });
 
     socket.on("gameState", (gameState: any) => {
+      console.log('🔄 Main Context received gameState:', gameState);
       setGameState(gameState);
     });
 
@@ -196,6 +205,7 @@ export const Provider = ({ children }: any) => {
 
     return () => {
       socket.off("connect");
+      socket.off("disconnect");
       socket.off("bettedUserInfo");
       socket.off("myBetState");
       socket.off("myInfo");
@@ -203,7 +213,7 @@ export const Provider = ({ children }: any) => {
       socket.off("gameState");
       socket.off("previousHand");
     };
-  }, [token]);
+  }, []); // Remove token dependency for demo
 
   // Context value
   const contextValue: ContextType = {
@@ -232,7 +242,7 @@ export const Provider = ({ children }: any) => {
     sLoading,
     
     // Game State
-    currentNum: gameState.currentNum,
+    currentNum: gameState.currentNum.toString(),
     currentSecondNum: gameState.currentSecondNum,
     GameState: gameState.GameState,
     time: gameState.time,

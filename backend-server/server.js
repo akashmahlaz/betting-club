@@ -67,10 +67,10 @@ class CrashGameEngine {
       bets: gameState.bets
     });
 
-    // Start betting phase (10 seconds)
+    // Start betting phase (3 seconds for faster testing)
     setTimeout(() => {
       this.startPlayingPhase();
-    }, 10000);
+    }, 3000);
   }
 
   startPlayingPhase() {
@@ -93,9 +93,9 @@ class CrashGameEngine {
     this.gameTimer = setInterval(() => {
       if (gameState.status !== 'playing') return;
 
-      // Increase multiplier
+      // Increase multiplier faster for testing
       const elapsed = (Date.now() - gameState.startTime) / 1000;
-      gameState.currentMultiplier = 1 + (elapsed * 0.1); // 0.1x per second
+      gameState.currentMultiplier = 1 + (elapsed * 0.3); // 0.3x per second (3x faster)
 
       // Check if crash point reached
       if (gameState.currentMultiplier >= gameState.crashPoint) {
@@ -140,10 +140,10 @@ class CrashGameEngine {
       bets: gameState.bets
     });
 
-    // Start new game after 5 seconds
+    // Start new game after 2 seconds for faster testing
     setTimeout(() => {
       this.startNewGame();
-    }, 5000);
+    }, 2000);
   }
 
   placeBet(userId, username, amount, betType) {

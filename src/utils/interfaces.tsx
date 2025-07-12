@@ -63,7 +63,7 @@ export interface PlayerType {
 }
 
 export interface GameStatusType {
-    currentNum: number;
+    currentNum: string;
     currentSecondNum: number;
     GameState: string;
     time: number;
@@ -145,11 +145,11 @@ export interface ContextType extends GameBetLimit, UserStatusType, GameStatusTyp
     userSeedText: string;
     currentTarget: number;
     fLoading: Boolean;
-    setFLoading(attrs: Boolean);
+    setFLoading(attrs: Boolean): void;
     sLoading: Boolean;
-    setSLoading(attrs: Boolean);
-    setCurrentTarget(attrs: Partial<number>);
-    setMsgReceived(attrs: Partial<boolean>);
+    setSLoading(attrs: Boolean): void;
+    setCurrentTarget(attrs: Partial<number>): void;
+    setMsgReceived(attrs: Partial<boolean>): void;
     update(attrs: Partial<ContextDataType>);
     updateUserInfo(attrs: Partial<UserType>);
     getMyBets();

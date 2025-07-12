@@ -9,10 +9,20 @@ import { Context } from "@/context";
 let currentFlag = 0;
 
 export default function WebGLStarter() {
-	const { GameState, currentNum, time, unityState, myUnityContext,setCurrentTarget } = React.useContext(Context)
+	const { GameState, currentNum, time, unityState, myUnityContext, setCurrentTarget } = React.useContext(Context)
 	const [target, setTarget] = React.useState(1);
 	const [waiting, setWaiting] = React.useState(0);
 	const [flag, setFlag] = React.useState(1);
+
+	// Debug logs
+	React.useEffect(() => {
+		console.log("🎮 Game State Changed:", { GameState, currentNum, time, unityState });
+	}, [GameState, currentNum, time, unityState]);
+
+	React.useEffect(() => {
+		console.log("🎯 Unity Context:", myUnityContext);
+		console.log("🔗 Unity State:", unityState);
+	}, [myUnityContext, unityState]);
 
 	React.useEffect(() => {
 		let myInterval: NodeJS.Timeout;
@@ -37,8 +47,8 @@ export default function WebGLStarter() {
 			}, 20);
 		} else if (GameState === "GAMEEND") {
 			setFlag(5);
-			setCurrentTarget(currentNum);
-			setTarget(currentNum);
+			setCurrentTarget(parseFloat(currentNum));
+			setTarget(parseFloat(currentNum));
 		} else if (GameState === "BET") {
 			setFlag(1);
 			let startWaiting = Date.now() - time;
@@ -53,11 +63,21 @@ export default function WebGLStarter() {
 	}, [GameState, time, currentNum])
 
 	React.useEffect(() => {
-		myUnityContext?.send("GameManager", "RequestToken", JSON.stringify({
-			gameState: flag
-		}));
+		console.log('🎮 Game State Changed:', { GameState, currentNum, time, flag });
+		console.log('🎯 Unity Context:', myUnityContext);
+		console.log('🔗 Unity State:', unityState);
+		
+		const gameData = {
+			gameState: flag,
+			currentMultiplier: typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum,
+			gamePhase: GameState,
+			target: target
+		};
+		
+		console.log('📤 Sending to Unity:', gameData);
+		myUnityContext?.send("GameManager", "RequestToken", JSON.stringify(gameData));
 		currentFlag = flag;
-	}, [flag, myUnityContext]);
+	}, [flag, myUnityContext, currentNum, target]);
 
 	return (
 		<div className="crash-container">
