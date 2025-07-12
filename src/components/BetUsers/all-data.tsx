@@ -1,5 +1,5 @@
 import React from "react";
-import Context from "../../context";
+import { Context } from "@/context";
 import { displayName } from "../utils";
 import { BetResults, BettedUserType, UserType } from "../../utils/interfaces";
 import { binaryToFloat } from "../utils";

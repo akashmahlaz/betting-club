@@ -4,7 +4,7 @@ import React from "react";
 import "./crash.scss";
 import Unity from "react-unity-webgl";
 // Image moved to public/images/propeller.png
-import Context from "../../context";
+import { Context } from "@/context";
 
 let currentFlag = 0;
 

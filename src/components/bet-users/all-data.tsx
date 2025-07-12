@@ -1,5 +1,5 @@
 import React from "react"
-import Context, { BettedUserType, UserType } from "../../context";
+import { Context, BettedUserType, UserType } from "@/context";
 // import { useCrashContext } from "../Main/context";
 
 interface AllDataProps {

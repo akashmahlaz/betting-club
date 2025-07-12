@@ -271,4 +271,4 @@ export const Provider = ({ children }: any) => {
   );
 };
 
-export default Context;
+export { Context, Provider };

@@ -14,7 +14,7 @@ import { ImCopy } from "react-icons/im";
 import { RxAvatar } from "react-icons/rx";
 import copy from "copy-to-clipboard";
 
-import Context from "../../context";
+import { Context } from "@/context";
 import axios from "axios";
 import config from "../../config.json";
 // Image moved to public/images/chat.svg

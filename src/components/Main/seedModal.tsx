@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react"
 import CryptoJS from 'crypto-js';
-import Context from "../../context";
+import { Context } from "@/context";
 import { Oval } from "react-loader-spinner";
 
 export const SeedModal = ({ setModal, modalParam }: any) => {

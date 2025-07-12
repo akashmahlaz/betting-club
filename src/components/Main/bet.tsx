@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 // import { useCrashContext } from "../context";
 import { toast } from 'react-toastify';
-import Context, { callCashOut } from "../../context";
+import { Context, callCashOut } from "@/context";
 
 interface BetProps {
 	index: 'f' | 's'

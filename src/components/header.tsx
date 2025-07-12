@@ -2,7 +2,7 @@ import React from "react";
 
 // Images moved to public/images/
 import "../index.scss";
-import Context from "../context";
+import { Context } from "@/context";
 export default function Header() {
   const { state } = React.useContext(Context)
 

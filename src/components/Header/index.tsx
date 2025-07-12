@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import SettingsMenu from "./SettingsMenu";
-import Context from "../../context";
+import { Context } from "@/context";
 
 // Image moved to public/images/logo.svg
 import "./header.scss";

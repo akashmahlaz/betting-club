@@ -3,7 +3,7 @@ import axios from "axios";
 import { Oval } from "react-loader-spinner";
 import "./bets.scss";
 import config from "../../config.json";
-import Context from "../../context";
+import { Context } from "@/context";
 import { displayName } from "../utils";
 
 const TopHistory = () => {

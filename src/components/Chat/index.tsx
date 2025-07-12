@@ -5,7 +5,7 @@ import Picker from "@emoji-mart/react";
 import GifPicker, { Theme } from "gif-picker-react";
 import axios from "axios";
 
-import Context from "../../context";
+import { Context } from "@/context";
 import "./chat.scss";
 import config from "../../config.json";
 import { displayName } from "../utils";

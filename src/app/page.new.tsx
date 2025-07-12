@@ -3,7 +3,7 @@ import React from "react";
 import Header from "../components/Header";
 import BetsUsers from "../components/BetUsers";
 import Main from "../components/Main";
-import Context from "../context";
+import { Context } from "@/context";
 import "../styles/index.scss";
 
 function App() {

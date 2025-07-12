@@ -1,6 +1,6 @@
 import React from "react";
 // import { useCrashContext } from "../Main/context";
-import Context from "../../context";
+import { Context } from "@/context";
 
 const MyBets = () => {
     const state = React.useContext(Context)
