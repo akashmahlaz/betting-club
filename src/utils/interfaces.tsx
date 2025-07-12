@@ -63,7 +63,8 @@ export interface PlayerType {
 }
 
 export interface GameStatusType {
-    currentNum: string;
+    currentNum: number;
+    currentSecondNum: number;
     GameState: string;
     time: number;
 }
@@ -86,7 +87,9 @@ export declare interface GameHistory {
 
 export interface UserStatusType {
     fbetState: boolean;
+    fbetted: boolean;
     sbetState: boolean;
+    sbetted: boolean;
 }
 
 export interface ContextDataType {
@@ -111,6 +114,7 @@ export interface ContextDataType {
     sdeState: boolean;
     ssingle: boolean;
     sdefaultBetAmount: number;
+    userInfo: UserType;
     myUnityContext: UnityContext;
 }
 

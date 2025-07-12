@@ -4,6 +4,7 @@ import Image from "next/image";
 import Header from "../components/Header";
 import BetsUsers from "../components/bet-users";
 import Main from "../components/Main";
+import SocketTest from "../components/SocketTest";
 import { Context } from "@/context";
 // Image moved to public/images/propeller.png
 
@@ -45,6 +46,7 @@ export default function Home() {
         <BetsUsers />
         <Main />
       </div>
+      <SocketTest />
     </div>
   );
 }

@@ -36,7 +36,10 @@ const Context = React.createContext<ContextType>(null!);
 // Initialize socket only on client side
 let socket: Socket;
 if (typeof window !== "undefined") {
-  socket = io(config.wss);
+  // Connect to our Express backend instead of the old WebSocket
+  socket = io("http://localhost:5000", {
+    transports: ['websocket', 'polling']
+  });
 } else {
   // Dummy socket for SSR
   socket = {} as Socket;
@@ -282,4 +285,5 @@ export const Provider = ({ children }: any) => {
   );
 };
 
-export { Context, Provider };
+export { Context };
+export type { BettedUserType, UserType, GameHistory, ContextType, ContextDataType, MsgUserType, GameBetLimit, GameStatusType, LoadingType };

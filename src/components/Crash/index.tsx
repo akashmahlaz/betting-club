@@ -2,12 +2,7 @@
 import React from "react";
 // import { useCrashContext } from "../Main/context";
 import "./crash.scss";
-import dynamic from "next/dynamic";
-
-const Unity = dynamic(() => import("react-unity-webgl"), {
-  ssr: false,
-  loading: () => <div>Loading Unity...</div>
-});
+import Unity from "react-unity-webgl";
 // Image moved to public/images/propeller.png
 import { Context } from "@/context";
 
@@ -20,13 +15,13 @@ export default function WebGLStarter() {
 	const [flag, setFlag] = React.useState(1);
 
 	React.useEffect(() => {
-		let myInterval;
+		let myInterval: NodeJS.Timeout;
 		if (GameState === "PLAYING") {
 			setFlag(2);
 			let startTime = Date.now() - time;
 			let currentTime;
 			let currentNum;
-			const getCurrentTime = (e) => {
+			const getCurrentTime = (e: number) => {
 				currentTime = (Date.now() - startTime) / 1000;
 				currentNum = 1 + 0.06 * currentTime + Math.pow((0.06 * currentTime), 2) - Math.pow((0.04 * currentTime), 3) + Math.pow((0.04 * currentTime), 4);
 				if (currentNum > 2 && e === 2) {
@@ -55,7 +50,7 @@ export default function WebGLStarter() {
 			}, 20);
 		}
 		return () => clearInterval(myInterval);
-	}, [GameState, unityState])
+	}, [GameState, time, currentNum])
 
 	React.useEffect(() => {
 		myUnityContext?.send("GameManager", "RequestToken", JSON.stringify({
