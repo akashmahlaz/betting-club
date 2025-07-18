@@ -17,8 +17,10 @@ export default function SocketTest() {
   const [multiplier, setMultiplier] = useState(1.0);
 
   useEffect(() => {
+    // Use environment variable for socket backend URL
+    const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "https://aviator-backend-f7a8.onrender.com";
     // Connect to Express backend
-    const newSocket = io('http://localhost:5000', {
+    const newSocket = io(SOCKET_URL, {
       transports: ['websocket', 'polling']
     });
 

@@ -33,11 +33,13 @@ export interface PlayerType {
 
 const Context = React.createContext<ContextType>(null!);
 
+// Use environment variable for socket backend URL
+const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "https://aviator-backend-f7a8.onrender.com";
+
 // Initialize socket only on client side
 let socket: Socket;
 if (typeof window !== "undefined") {
-  // Connect to our Express backend instead of the old WebSocket
-  socket = io("http://localhost:5000", {
+  socket = io(SOCKET_URL, {
     transports: ['websocket', 'polling']
   });
 } else {
