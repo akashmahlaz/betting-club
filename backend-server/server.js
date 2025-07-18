@@ -12,7 +12,8 @@ const corsOptions = {
   origin: [
     "http://localhost:3000", 
     "http://localhost:3001",
-    "https://your-vercel-frontend-url.vercel.app", // Replace with your actual Vercel URL
+    "https://aviator-akash7.vercel.app",
+    "https://aviator-wheat-two.vercel.app",
     process.env.FRONTEND_URL // Add environment variable for production
   ].filter(Boolean), // Remove undefined values
   methods: ["GET", "POST"],
@@ -225,6 +226,14 @@ class CrashGameEngine {
 const gameEngine = new CrashGameEngine(io);
 
 // API Routes
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'Crash Game Backend API', 
+    status: 'running',
+    endpoints: ['/api/health', '/api/games/current']
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', server: 'crash-game-backend' });
 });
@@ -323,7 +332,7 @@ io.on('connection', (socket) => {
 
 const PORT = process.env.PORT || 5000;
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Crash Game Backend running on port ${PORT}`);
   console.log(`🌐 CORS enabled for frontend origins`);
 });
