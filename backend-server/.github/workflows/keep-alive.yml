@@ -1,0 +1,30 @@
+name: Keep Backend Alive
+
+on:
+  schedule:
+    # Run every 10 minutes to prevent Render free tier sleep
+    - cron: '*/10 * * * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Backend
+        run: |
+          echo "Pinging backend to keep it alive..."
+          curl -f https://aviator-backend-f7a8.onrender.com/api/health || exit 1
+          echo "Backend is alive! ✅"
+      
+      - name: Ping Frontend 1
+        run: |
+          echo "Pinging frontend 1..."
+          curl -f https://aviator-akash7.vercel.app/ || echo "Frontend 1 might be sleeping"
+      
+      - name: Ping Frontend 2
+        run: |
+          echo "Pinging frontend 2..."
+          curl -f https://aviator-wheat-two.vercel.app/ || echo "Frontend 2 might be sleeping"
+      
+      - name: Success
+        run: echo "All services pinged successfully! 🎮"

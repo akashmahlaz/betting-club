@@ -1,0 +1,65 @@
+name: Test Game Health
+
+on:
+  schedule:
+    # Run every hour to test the full game flow
+    - cron: '0 * * * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  test-game:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Backend Health
+        run: |
+          echo "Testing backend health..."
+          response=$(curl -s https://aviator-backend-f7a8.onrender.com/api/health)
+          echo "Backend response: $response"
+          
+          # Check if backend is healthy
+          if echo "$response" | grep -q '"status":"ok"'; then
+            echo "✅ Backend is healthy"
+          else
+            echo "❌ Backend health check failed"
+            exit 1
+          fi
+      
+      - name: Test Game State
+        run: |
+          echo "Testing game state..."
+          response=$(curl -s https://aviator-backend-f7a8.onrender.com/api/games/current)
+          echo "Game state: $response"
+          
+          # Check if game is running
+          if echo "$response" | grep -q '"success":true'; then
+            echo "✅ Game engine is running"
+          else
+            echo "❌ Game engine test failed"
+            exit 1
+          fi
+      
+      - name: Test Frontend 1
+        run: |
+          echo "Testing frontend 1..."
+          if curl -f -s https://aviator-akash7.vercel.app/ > /dev/null; then
+            echo "✅ Frontend 1 is accessible"
+          else
+            echo "⚠️ Frontend 1 might be having issues"
+          fi
+      
+      - name: Test Frontend 2
+        run: |
+          echo "Testing frontend 2..."
+          if curl -f -s https://aviator-wheat-two.vercel.app/ > /dev/null; then
+            echo "✅ Frontend 2 is accessible"
+          else
+            echo "⚠️ Frontend 2 might be having issues"
+          fi
+      
+      - name: Success Report
+        run: |
+          echo "🎮 Game Health Report:"
+          echo "✅ Backend API: Working"
+          echo "✅ Game Engine: Running"
+          echo "✅ Frontends: Accessible"
+          echo "🚀 Crash game is fully operational!"

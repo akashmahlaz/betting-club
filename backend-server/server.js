@@ -230,12 +230,21 @@ app.get('/', (req, res) => {
   res.json({ 
     message: 'Crash Game Backend API', 
     status: 'running',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
     endpoints: ['/api/health', '/api/games/current']
   });
 });
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', server: 'crash-game-backend' });
+  res.json({ 
+    status: 'ok', 
+    server: 'crash-game-backend',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    memory: process.memoryUsage(),
+    gameState: gameEngine.getCurrentGameState().GameState
+  });
 });
 
 app.get('/api/games/current', (req, res) => {
@@ -332,7 +341,29 @@ io.on('connection', (socket) => {
 
 const PORT = process.env.PORT || 5000;
 
+// Configure server timeouts for Render
+server.keepAliveTimeout = 120000; // 120 seconds
+server.headersTimeout = 120000; // 120 seconds
+
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Crash Game Backend running on port ${PORT}`);
   console.log(`🌐 CORS enabled for frontend origins`);
+  console.log(`⏱️ Timeouts configured for production`);
+});
+
+// Error handling for production
+process.on('uncaughtException', (error) => {
+  console.error('❌ Uncaught Exception:', error);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('❌ Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+// Graceful shutdown
+process.on('SIGTERM', () => {
+  console.log('🛑 SIGTERM received, shutting down gracefully');
+  server.close(() => {
+    console.log('✅ Process terminated');
+  });
 });
