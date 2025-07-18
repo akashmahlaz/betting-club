@@ -46,7 +46,7 @@ export default function Home() {
         <BetsUsers />
         <Main />
       </div>
-      <SocketTest />
+      {/* <SocketTest /> */}
     </div>
   );
 }

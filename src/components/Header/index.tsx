@@ -22,10 +22,10 @@ export default function Header() {
             <img src="/images/logo.svg" alt="logo" className="logo"></img>
           </div>
 
-          <button className="howto" onClick={() => setHowto("short")}>
+          {/* <button className="howto" onClick={() => setHowto("short")}>
             <div className="help-logo"></div>
             <div className="help-msg">How to play ?</div>
-          </button>
+          </button> */}
         </div>
         <div className="second-block">
           <div className="d-flex">
@@ -45,7 +45,7 @@ export default function Header() {
           </div>
         </div>
       </div>
-      {howto === "short" && (
+      {false && howto === "short" && (
         <div className="modal active">
           <div className="back" onClick={() => setHowto("howto")}></div>
           <div className="modal-dialog">
@@ -112,7 +112,7 @@ export default function Header() {
         </div>
       )}
 
-      {howto === "more" && (
+      {false && howto === "more" && (
         <div className="modal active">
           <div className="back" onClick={() => setHowto("howto")}></div>
           <div className="modal-dialog">
