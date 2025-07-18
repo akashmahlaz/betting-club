@@ -114,7 +114,7 @@ export default function BetsUsers() {
                   <div className="d-flex justify-content-center mb-1">
                     <div className="fairness-i"></div>
                   </div>
-                  <div className="text-center mt-2 mb-1 text-white text-center">
+                  <div className=" mt-2 mb-1 text-white text-center">
                     <span> Provably Fair - 100% FAIR GAME </span>
                   </div>
                   <div className="top-text description p-2 my-3">
