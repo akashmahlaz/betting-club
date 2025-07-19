@@ -13,10 +13,34 @@ body {
 .canvas {
   width: 100%;
   height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #1a1a2e 75%, #0f0f23 100%);
+  box-shadow: 
+    0 0 30px rgba(59, 130, 246, 0.15),
+    inset 0 0 50px rgba(59, 130, 246, 0.05);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+  }
 
   canvas {
     width: 100%;
     height: 100%;
+    position: relative;
+    z-index: 2;
+    border-radius: 20px;
   }
 }
 
@@ -27,19 +51,21 @@ body {
   width: 150px;
   height: 150px;
   animation: rotate 1.5s linear infinite;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.4));
 
   img {
     width: 100%;
     height: 100%;
+    opacity: 0.9;
   }
 }
 
 @media (max-width:1400px) {
   .rotate {
-    width: 80px;
-    height: 80px;
-    margin-bottom: 5px;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
   }
 }
 
@@ -50,5 +76,14 @@ body {
 
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
   }
 }

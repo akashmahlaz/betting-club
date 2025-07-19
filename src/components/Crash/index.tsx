@@ -28,7 +28,7 @@ export default function WebGLStarter() {
 		let myInterval: NodeJS.Timeout;
 		if (GameState === "PLAYING") {
 			setFlag(2);
-			// Use the multiplier from backend instead of calculating locally
+			// Use the multiplier from backend for smooth, accurate display
 			const backendMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
 			
 			// Ensure finite number with reasonable bounds
@@ -39,7 +39,7 @@ export default function WebGLStarter() {
 				displayMultiplier = 999.99;
 			}
 			
-			// Set flags based on backend multiplier
+			// Set flags based on backend multiplier for smooth animations
 			if (displayMultiplier > 2 && currentFlag === 2) {
 				setFlag(3);
 			} else if (displayMultiplier > 10 && currentFlag === 3) {
@@ -49,7 +49,7 @@ export default function WebGLStarter() {
 			setTarget(displayMultiplier);
 			setCurrentTarget(displayMultiplier);
 			
-			// Update display every 50ms to stay in sync with backend
+			// Smooth display updates every 50ms for professional feel
 			myInterval = setInterval(() => {
 				const currentMultiplier = typeof currentNum === 'string' ? parseFloat(currentNum) : currentNum;
 				if (isFinite(currentMultiplier) && currentMultiplier >= 1) {
@@ -84,8 +84,10 @@ export default function WebGLStarter() {
 			setTarget(1);
 			setCurrentTarget(1);
 
+			// Smooth waiting animation
 			myInterval = setInterval(() => {
-				setWaiting(Date.now() - startWaiting);
+				const elapsed = Date.now() - startWaiting;
+				setWaiting(Math.min(elapsed, 5000));
 			}, 20);
 		}
 		return () => clearInterval(myInterval);
@@ -159,22 +161,24 @@ export default function WebGLStarter() {
 				{GameState === "BET" ? (
 					<div className={`crashtext wait font-9`} >
 						<div className="rotate">
-							<img width={100} height={100} src="/images/propeller.png" alt="propellar"></img>
+							<img width={120} height={120} src="/images/propeller.png" alt="propeller"></img>
 						</div>
 						<div className="waiting-font">WAITING FOR NEXT ROUND</div>
 						<div className="waiting">
-							<div style={{ width: `${(5000 - waiting) * 100 / 5000}%` }}></div>
+							<div style={{ width: `${Math.min((5000 - waiting) * 100 / 5000, 100)}%` }}></div>
 						</div>
 					</div>
 				) : (
 					<div className={`crashtext ${GameState === "GAMEEND" && "red"}`}>
 						{GameState === "GAMEEND" && <div className="flew-away">FLEW AWAY!</div>}
-						<div>
+						<div className="multiplier-display">
 							{(() => {
-								const displayNum = target - 0.01;
+								const displayNum = target;
 								const safeNum = isFinite(displayNum) && displayNum >= 1 ? displayNum : 1.00;
-								return Math.min(safeNum, 999.99).toFixed(2);
-							})()} <span className="font-[900]">x</span>
+								const finalNum = Math.min(safeNum, 999.99);
+								return finalNum.toFixed(2);
+							})()} 
+							<span className="multiplier-x">x</span>
 						</div>
 					</div>
 				)}

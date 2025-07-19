@@ -95,15 +95,15 @@ class CrashGameEngine {
       bets: gameState.bets
     });
 
-    // Increment multiplier every 100ms
+    // Increment multiplier every 50ms for smoother animation
     this.gameTimer = setInterval(() => {
       if (gameState.status !== 'playing') return;
 
-      // Use proper aviator-style multiplier calculation with reasonable cap
+      // Use professional aviator-style multiplier calculation
       const elapsed = (Date.now() - gameState.startTime) / 1000;
       const rawMultiplier = 1 + 0.06 * elapsed + Math.pow((0.06 * elapsed), 2) - Math.pow((0.04 * elapsed), 3) + Math.pow((0.04 * elapsed), 4);
       
-      // Cap multiplier at reasonable value and ensure it's not NaN or Infinity
+      // Ensure smooth, finite multiplier progression
       gameState.currentMultiplier = Math.min(Math.max(rawMultiplier, 1.00), 999.99);
       
       // Ensure it's always a finite number
@@ -117,17 +117,17 @@ class CrashGameEngine {
         return;
       }
 
-      // Broadcast current multiplier in Unity format
+      // Broadcast current multiplier in Unity format for smooth updates
       this.io.emit('gameState', {
         GameState: 'PLAYING',
-        currentNum: gameState.currentMultiplier,
-        currentSecondNum: gameState.currentMultiplier,
+        currentNum: parseFloat(gameState.currentMultiplier.toFixed(2)),
+        currentSecondNum: parseFloat(gameState.currentMultiplier.toFixed(2)),
         time: gameState.startTime,
         gameId: gameState.gameId,
         bets: gameState.bets
       });
 
-    }, 100); // Update every 100ms for smooth animation
+    }, 50); // Update every 50ms for professional smoothness
   }
 
   crashGame() {

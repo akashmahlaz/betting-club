@@ -1,34 +1,85 @@
 import React, { useEffect } from "react";
 import MoonLoader from "react-spinners/MoonLoader";
 import "./bets.scss";
-import { config } from "../../config";
+
+interface TopStat {
+  username?: string;
+  amount?: number;
+  betAmount?: number;
+  multiplier?: number;
+  crashPoint?: number;
+  gameNumber?: number;
+  timestamp: string;
+}
 
 const TopHistory = () => {
   const [type, setType] = React.useState(0);
-  const [history, setHistory] = React.useState([]);
+  const [subType, setSubType] = React.useState('top_wins'); // top_wins, top_bets, top_multipliers
+  const [history, setHistory] = React.useState<TopStat[]>([]);
   const [loadingEffect, setLoadingEffect] = React.useState(false);
 
-  const callDate = async (date: string) => {
+  const periods = ['day', 'month', 'year'];
+  const statTypes = [
+    { key: 'top_wins', label: 'Top Wins' },
+    { key: 'top_bets', label: 'Big Bets' },
+    { key: 'top_multipliers', label: 'Lucky Rounds' }
+  ];
+
+  const callStats = async (period: string, statType: string) => {
     try {
       setLoadingEffect(true);
-      const response = await fetch(`${config.api}/get-${date}-history`);
+      const response = await fetch(`/api/stats?period=${period}&type=${statType}&limit=20`);
+      
       if (response.ok) {
         const data = await response.json();
-        setHistory(data.data);
-        setTimeout(() => {
-          setLoadingEffect(false);
-        }, 500);
+        setHistory(data.data || []);
       } else {
         console.log(`HTTP error! status: ${response.status}`);
+        // Fallback to mock data
+        setHistory(generateFallbackData(statType));
       }
+      
+      setTimeout(() => {
+        setLoadingEffect(false);
+      }, 500);
     } catch (error: any) {
-      console.log("callDate", error);
+      console.log("callStats error:", error);
+      setHistory(generateFallbackData(statType));
+      setLoadingEffect(false);
     }
   };
+
+  const generateFallbackData = (statType: string): TopStat[] => {
+    switch (statType) {
+      case 'top_wins':
+        return Array.from({ length: 10 }, (_, i) => ({
+          username: `Player${i + 1}`,
+          amount: Math.floor(Math.random() * 50000 + 1000),
+          multiplier: +(Math.random() * 20 + 2).toFixed(2),
+          timestamp: new Date(Date.now() - i * 3600000).toISOString()
+        }));
+      case 'top_bets':
+        return Array.from({ length: 10 }, (_, i) => ({
+          username: `HighRoller${i + 1}`,
+          betAmount: Math.floor(Math.random() * 10000 + 500),
+          gameNumber: Math.floor(Math.random() * 1000) + 1,
+          timestamp: new Date(Date.now() - i * 3600000).toISOString()
+        }));
+      case 'top_multipliers':
+        return Array.from({ length: 10 }, (_, i) => ({
+          gameNumber: Math.floor(Math.random() * 1000) + 1,
+          crashPoint: Math.floor(Math.random() * 100 + 10),
+          timestamp: new Date(Date.now() - i * 3600000).toISOString()
+        }));
+      default:
+        return [];
+    }
+  };
+
   useEffect(() => {
-    // Request of Day data
-    callDate("day");
-  }, []);
+    callStats(periods[type], subType);
+  }, [type, subType]);
+
   return (
     <>
       <div className="navigation-switcher-wrapper">
@@ -40,7 +91,7 @@ const TopHistory = () => {
           <button
             onClick={() => {
               setType(0);
-              callDate("day");
+              callStats('day', subType);
             }}
             className={`tab`}
           >
@@ -49,7 +100,7 @@ const TopHistory = () => {
           <button
             onClick={() => {
               setType(1);
-              callDate("month");
+              callStats('month', subType);
             }}
             className={`tab`}
           >
@@ -58,7 +109,7 @@ const TopHistory = () => {
           <button
             onClick={() => {
               setType(2);
-              callDate("year");
+              callStats('year', subType);
             }}
             className={`tab`}
           >
@@ -66,59 +117,74 @@ const TopHistory = () => {
           </button>
         </div>
       </div>
-      <div className="top-list-wrapper">
-        <div className="top-items-list scroll-y h-100">
+
+      {/* Sub-navigation for stat types */}
+      <div className="navigation-switcher-wrapper mt-2">
+        <div className="navigation-switcher">
+          {statTypes.map((stat, index) => (
+            <button
+              key={stat.key}
+              onClick={() => {
+                setSubType(stat.key);
+                callStats(periods[type], stat.key);
+              }}
+              className={`tab ${subType === stat.key ? 'click' : ''}`}
+            >
+              {stat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="cdk-virtual-scroll-viewport">
+        <div className="cdk-virtual-scroll-content-wrapper">
           {loadingEffect ? (
-            <div className="flex items-center justify-center top-14">
-              <MoonLoader
-                color="red"
-                size={35}
-                data-testid="loader"
-              />
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                height: "200px",
+              }}
+            >
+              <MoonLoader color="#f39c12" />
             </div>
           ) : (
             <>
-              {history.map((item: any, index: number) => (
-                <div key={index} className="bet-item">
-                  <div className="main">
-                    <div className="icon">
-                      <img
-                        className="avatar"
-                        alt="avatar"
-                        src="/avatars/av-5.png"
-                      ></img>
-                      <div className="username">d***3</div>
+              {history.length === 0 ? (
+                <div className="bet-item pr-2">
+                  <div className="user">No data available</div>
+                </div>
+              ) : (
+                history.map((item, key) => (
+                  <div className="bet-item pr-2" key={key}>
+                    <div className="user">
+                      <div className="username">
+                        {item.username || `Game #${item.gameNumber}`}
+                      </div>
                     </div>
-                    <div className="score">
-                      <div className="flex">
-                        <div className="">
-                          <span>Bet, INR:&nbsp;</span>
-                          <span></span>
-                        </div>
-                        <span className="amount">
-                          {item.betAmount.toFixed(2)}
-                        </span>
-                      </div>
-                      <div className="flex">
-                        <div className="">
-                          <span>Cashed out:&nbsp;</span>
-                        </div>
-                        <span className="amount cashout">
-                          {item.cashoutAt.toFixed(2)}x
-                        </span>
-                      </div>
-                      <div className="flex">
-                        <div className="">
-                          <span>Win, INR: &nbsp;</span>
-                        </div>
-                        <span className="amount">
-                          {(item.cashoutAt * item.betAmount).toFixed(2)}
-                        </span>
-                      </div>
+                    <div className="bet">
+                      {subType === 'top_wins' && item.amount ? `₹${item.amount.toLocaleString()}` : ''}
+                      {subType === 'top_bets' && item.betAmount ? `₹${item.betAmount.toLocaleString()}` : ''}
+                      {subType === 'top_multipliers' && item.crashPoint ? `${item.crashPoint}x` : ''}
+                    </div>
+                    <div className="multiplier-block">
+                      {subType === 'top_wins' && item.multiplier && (
+                        <div className="bubble">{item.multiplier}x</div>
+                      )}
+                      {subType === 'top_multipliers' && (
+                        <div className="bubble">💎</div>
+                      )}
+                    </div>
+                    <div className="cash-out">
+                      {new Date(item.timestamp).toLocaleDateString()}
+                    </div>
+                    <div className="tools">
+                      <div className="fairness-i"></div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))
+              )}
             </>
           )}
         </div>

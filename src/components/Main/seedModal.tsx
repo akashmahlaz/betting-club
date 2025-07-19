@@ -12,19 +12,34 @@ export const SeedModal = ({ setModal, modalParam }: any) => {
 
     const getSeedDetails = async () => {
         setLoading(true);
-        const data = await handleGetSeedOfRound(modalParam.flyDetailId);
-        setLoading(false);
-        setSeedDetails(data);
-        const newDate = new Date(data.createdAt);
-        const localTime = newDate.toLocaleTimeString([], { hour12: false });
-        setDate(localTime);
+        try {
+            const data = await handleGetSeedOfRound(modalParam.flyDetailId);
+            setLoading(false);
+            
+            // Check if data exists and has required properties
+            if (data && typeof data === 'object' && 'createdAt' in data) {
+                setSeedDetails(data);
+                const newDate = new Date(data.createdAt);
+                const localTime = newDate.toLocaleTimeString([], { hour12: false });
+                setDate(localTime);
 
-        let combined_seed = data.serverSeed;
-        for (let i = 0; i < data.seedOfUsers.length; i++) {
-            combined_seed += data.seedOfUsers[i].seed
+                if ('serverSeed' in data && 'seedOfUsers' in data) {
+                    let combined_seed = data.serverSeed;
+                    for (let i = 0; i < data.seedOfUsers.length; i++) {
+                        combined_seed += data.seedOfUsers[i].seed
+                    }
+                    const hash_object = CryptoJS.SHA512(combined_seed).toString(CryptoJS.enc.Hex);
+                    setSha512Hash(hash_object);
+                }
+            } else {
+                console.error('Invalid seed data received');
+                setSeedDetails(null);
+            }
+        } catch (error) {
+            console.error('Error fetching seed details:', error);
+            setLoading(false);
+            setSeedDetails(null);
         }
-        const hash_object = CryptoJS.SHA512(combined_seed).toString(CryptoJS.enc.Hex);
-        setSha512Hash(hash_object);
     }
 
     useEffect(() => {
