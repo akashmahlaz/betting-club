@@ -1,12 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
-    ignoreDuringBuilds: true,
-  },
   turbopack: {
+    root: process.cwd(),
     rules: {
       '*.unity': {
         loaders: ['file-loader'],
@@ -41,7 +37,14 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ['react-unity-webgl'],
   images: {
-    domains: ['localhost'],
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '',
+        pathname: '/:path*',
+      },
+    ],
     unoptimized: true,
   },
   async headers() {
