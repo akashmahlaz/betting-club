@@ -15,10 +15,10 @@ import { RxAvatar } from "react-icons/rx";
 import copy from "copy-to-clipboard";
 
 import { Context } from "@/context";
-import axios from "axios";
-import config from "../../config.json";
 // Image moved to public/images/chat.svg
 import { displayName, generateRandomString } from "../utils";
+
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const settingItems: { label: string; handleType: string }[] = [
   {
@@ -102,58 +102,22 @@ const Menu = ({ setHowto }: { setHowto: any }) => {
   };
 
   const handleToggleSound = useCallback(
-    async (checked: boolean) => {
+    (checked: boolean) => {
       let takeOffAudioEle: any = document.getElementById("takeOffAudio");
       let flewAwayAudioEle: any = document.getElementById("flewAwayAudio");
       if (checked === false) {
-        takeOffAudioEle.pause();
-        flewAwayAudioEle.pause();
+        takeOffAudioEle?.pause();
+        flewAwayAudioEle?.pause();
       }
-      try {
-        await axios.post(
-          `${process.env.REACT_APP_DEVELOPMENT === "true"
-            ? config.development_api
-            : config.production_api
-          }/update-info`,
-          {
-            userId: userInfo.userId,
-            updateData: { isSoundEnable: checked },
-          }
-        );
-        updateUserInfo({
-          ...userInfo,
-          isSoundEnable: checked,
-        },
-        );
-      } catch (error) {
-        console.log("Failed to update Sound state");
-      }
+      updateUserInfo({ ...userInfo, isSoundEnable: checked });
     },
     // eslint-disable-next-line
     [userInfo]
   );
 
   const handleToggleMusic = useCallback(
-    async (checked: boolean) => {
-      try {
-        await axios.post(
-          `${process.env.REACT_APP_DEVELOPMENT === "true"
-            ? config.development_api
-            : config.production_api
-          }/update-info`,
-          {
-            userId: userInfo.userId,
-            updateData: { isMusicEnable: checked },
-          }
-        );
-        updateUserInfo({
-          ...userInfo,
-          isMusicEnable: checked,
-        },
-        );
-      } catch (error) {
-        console.log("Failed to update music state");
-      }
+    (checked: boolean) => {
+      updateUserInfo({ ...userInfo, isMusicEnable: checked });
     },
     // eslint-disable-next-line
     [userInfo]
@@ -173,23 +137,18 @@ const Menu = ({ setHowto }: { setHowto: any }) => {
   };
 
   const handleImgClick = async (avatar: string) => {
-    const response: any = await axios.post(
-      `${process.env.REACT_APP_DEVELOPMENT === "true"
-        ? config.development_api
-        : config.production_api
-      }/update-info`,
-      {
-        userId: userInfo.userId,
-        updateData: { avatar },
+    try {
+      const token = typeof window !== "undefined" ? localStorage.getItem("aviator_token") : "";
+      if (token) {
+        await fetch(`${BACKEND_URL}/api/v1/users/me`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ avatar }),
+        });
       }
-    );
-
-    if (response.data?.status) {
-      updateUserInfo({
-        ...userInfo,
-        avatar,
-      },
-      );
+      updateUserInfo({ ...userInfo, avatar });
+    } catch (error) {
+      console.error("Failed to update avatar", error);
     }
   };
 

@@ -163,6 +163,9 @@ export interface ContextType extends GameBetLimit, UserStatusType, GameStatusTyp
     handlePlaceBet(): void;
     toggleMsgTab(): void;
     handleChangeUserSeed(attrs: Partial<string>): void;
+    isAuthenticated: boolean;
+    login(identifier: string, password: string): Promise<any>;
+    logout(): Promise<void>;
 }
 
 export interface MsgUserType {

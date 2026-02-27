@@ -1,84 +1,75 @@
-import React, { useEffect } from "react";
+﻿import React, { useEffect } from "react";
 import MoonLoader from "react-spinners/MoonLoader";
 import "./bets.scss";
 
-interface TopStat {
-  username?: string;
-  amount?: number;
-  betAmount?: number;
-  multiplier?: number;
-  crashPoint?: number;
-  gameNumber?: number;
-  timestamp: string;
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+interface TopWin {
+  username: string;
+  avatar?: string;
+  betAmount: number;
+  cashOutAt: number;
+  payout: number;
+  placedAt: string;
 }
 
+interface TopMultiplier {
+  gameNumber: number;
+  crashPoint: number;
+  totalBets: number;
+  date?: string;
+}
+
+const statTypes = [
+  { key: "top_wins", label: "Top Wins" },
+  { key: "top_multipliers", label: "Lucky Rounds" },
+];
+
 const TopHistory = () => {
-  const [type, setType] = React.useState(0);
-  const [subType, setSubType] = React.useState('top_wins'); // top_wins, top_bets, top_multipliers
-  const [history, setHistory] = React.useState<TopStat[]>([]);
+  const [subType, setSubType] = React.useState("top_wins");
+  const [topWins, setTopWins] = React.useState<TopWin[]>([]);
+  const [topMultipliers, setTopMultipliers] = React.useState<TopMultiplier[]>([]);
   const [loadingEffect, setLoadingEffect] = React.useState(false);
 
-  const periods = ['day', 'month', 'year'];
-  const statTypes = [
-    { key: 'top_wins', label: 'Top Wins' },
-    { key: 'top_bets', label: 'Big Bets' },
-    { key: 'top_multipliers', label: 'Lucky Rounds' }
-  ];
-
-  const callStats = async (period: string, statType: string) => {
+  const fetchTopWins = async () => {
     try {
-      setLoadingEffect(true);
-      const response = await fetch(`/api/stats?period=${period}&type=${statType}&limit=20`);
-      
-      if (response.ok) {
-        const data = await response.json();
-        setHistory(data.data || []);
-      } else {
-        console.log(`HTTP error! status: ${response.status}`);
-        // Fallback to mock data
-        setHistory(generateFallbackData(statType));
-      }
-      
-      setTimeout(() => {
-        setLoadingEffect(false);
-      }, 500);
-    } catch (error: any) {
-      console.log("callStats error:", error);
-      setHistory(generateFallbackData(statType));
-      setLoadingEffect(false);
+      const res = await fetch(`${BACKEND_URL}/api/v1/bets/top/wins?limit=20`);
+      if (!res.ok) return;
+      const body = await res.json();
+      setTopWins(body?.data || []);
+    } catch (err) {
+      console.error("fetchTopWins error:", err);
     }
   };
 
-  const generateFallbackData = (statType: string): TopStat[] => {
-    switch (statType) {
-      case 'top_wins':
-        return Array.from({ length: 10 }, (_, i) => ({
-          username: `Player${i + 1}`,
-          amount: Math.floor(Math.random() * 50000 + 1000),
-          multiplier: +(Math.random() * 20 + 2).toFixed(2),
-          timestamp: new Date(Date.now() - i * 3600000).toISOString()
-        }));
-      case 'top_bets':
-        return Array.from({ length: 10 }, (_, i) => ({
-          username: `HighRoller${i + 1}`,
-          betAmount: Math.floor(Math.random() * 10000 + 500),
-          gameNumber: Math.floor(Math.random() * 1000) + 1,
-          timestamp: new Date(Date.now() - i * 3600000).toISOString()
-        }));
-      case 'top_multipliers':
-        return Array.from({ length: 10 }, (_, i) => ({
-          gameNumber: Math.floor(Math.random() * 1000) + 1,
-          crashPoint: Math.floor(Math.random() * 100 + 10),
-          timestamp: new Date(Date.now() - i * 3600000).toISOString()
-        }));
-      default:
-        return [];
+  const fetchTopMultipliers = async () => {
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/v1/bets/top/multipliers?limit=20`);
+      if (!res.ok) return;
+      const body = await res.json();
+      setTopMultipliers(body?.data || []);
+    } catch (err) {
+      console.error("fetchTopMultipliers error:", err);
     }
+  };
+
+  const loadData = async (type: string) => {
+    setLoadingEffect(true);
+    if (type === "top_wins") {
+      await fetchTopWins();
+    } else {
+      await fetchTopMultipliers();
+    }
+    setTimeout(() => setLoadingEffect(false), 400);
   };
 
   useEffect(() => {
-    callStats(periods[type], subType);
-  }, [type, subType]);
+    loadData(subType);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subType]);
+
+  const wins = topWins;
+  const multipliers = topMultipliers;
 
   return (
     <>
@@ -86,49 +77,13 @@ const TopHistory = () => {
         <div className="navigation-switcher">
           <div
             className="slider"
-            style={{ transform: `translate(${100 * type}px)` }}
+            style={{ transform: `translate(${100 * statTypes.findIndex((s) => s.key === subType)}px)` }}
           ></div>
-          <button
-            onClick={() => {
-              setType(0);
-              callStats('day', subType);
-            }}
-            className={`tab`}
-          >
-            Day
-          </button>
-          <button
-            onClick={() => {
-              setType(1);
-              callStats('month', subType);
-            }}
-            className={`tab`}
-          >
-            Month
-          </button>
-          <button
-            onClick={() => {
-              setType(2);
-              callStats('year', subType);
-            }}
-            className={`tab`}
-          >
-            Year
-          </button>
-        </div>
-      </div>
-
-      {/* Sub-navigation for stat types */}
-      <div className="navigation-switcher-wrapper mt-2">
-        <div className="navigation-switcher">
-          {statTypes.map((stat, index) => (
+          {statTypes.map((stat) => (
             <button
               key={stat.key}
-              onClick={() => {
-                setSubType(stat.key);
-                callStats(periods[type], stat.key);
-              }}
-              className={`tab ${subType === stat.key ? 'click' : ''}`}
+              onClick={() => setSubType(stat.key)}
+              className={`tab ${subType === stat.key ? "click" : ""}`}
             >
               {stat.label}
             </button>
@@ -140,50 +95,71 @@ const TopHistory = () => {
         <div className="cdk-virtual-scroll-content-wrapper">
           {loadingEffect ? (
             <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                height: "200px",
-              }}
+              style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "200px" }}
             >
               <MoonLoader color="#f39c12" />
             </div>
           ) : (
             <>
-              {history.length === 0 ? (
-                <div className="bet-item pr-2">
-                  <div className="user">No data available</div>
-                </div>
-              ) : (
-                history.map((item, key) => (
-                  <div className="bet-item pr-2" key={key}>
-                    <div className="user">
-                      <div className="username">
-                        {item.username || `Game #${item.gameNumber}`}
+              {subType === "top_wins" && (
+                <>
+                  {wins.length === 0 ? (
+                    <div className="bet-item pr-2">
+                      <div className="user">No data yet</div>
+                    </div>
+                  ) : (
+                    wins.map((item, key) => (
+                      <div className="bet-item pr-2" key={key}>
+                        <div className="user">
+                          <div className="user-avatar">
+                            <img
+                              src={item.avatar || "./avatars/av-5.png"}
+                              alt="avatar"
+                              className="avatar"
+                            />
+                          </div>
+                          <div className="username">{item.username}</div>
+                        </div>
+                        <div className="bet">&#8377;{Number(item.betAmount).toFixed(2)}</div>
+                        <div className="multiplier-block">
+                          <div className="bubble">{Number(item.cashOutAt).toFixed(2)}x</div>
+                        </div>
+                        <div className="cash-out">&#8377;{Number(item.payout).toFixed(2)}</div>
+                        <div className="tools">
+                          <div className="fairness-i"></div>
+                        </div>
                       </div>
+                    ))
+                  )}
+                </>
+              )}
+
+              {subType === "top_multipliers" && (
+                <>
+                  {multipliers.length === 0 ? (
+                    <div className="bet-item pr-2">
+                      <div className="user">No data yet</div>
                     </div>
-                    <div className="bet">
-                      {subType === 'top_wins' && item.amount ? `₹${item.amount.toLocaleString()}` : ''}
-                      {subType === 'top_bets' && item.betAmount ? `₹${item.betAmount.toLocaleString()}` : ''}
-                      {subType === 'top_multipliers' && item.crashPoint ? `${item.crashPoint}x` : ''}
-                    </div>
-                    <div className="multiplier-block">
-                      {subType === 'top_wins' && item.multiplier && (
-                        <div className="bubble">{item.multiplier}x</div>
-                      )}
-                      {subType === 'top_multipliers' && (
-                        <div className="bubble">💎</div>
-                      )}
-                    </div>
-                    <div className="cash-out">
-                      {new Date(item.timestamp).toLocaleDateString()}
-                    </div>
-                    <div className="tools">
-                      <div className="fairness-i"></div>
-                    </div>
-                  </div>
-                ))
+                  ) : (
+                    multipliers.map((item, key) => (
+                      <div className="bet-item pr-2" key={key}>
+                        <div className="user">
+                          <div className="username">Game #{item.gameNumber}</div>
+                        </div>
+                        <div className="bet">{item.totalBets} bets</div>
+                        <div className="multiplier-block">
+                          <div className="bubble">{Number(item.crashPoint).toFixed(2)}x</div>
+                        </div>
+                        <div className="cash-out">
+                          {item.date ? new Date(item.date).toLocaleDateString() : ""}
+                        </div>
+                        <div className="tools">
+                          <div className="fairness-i"></div>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </>
               )}
             </>
           )}

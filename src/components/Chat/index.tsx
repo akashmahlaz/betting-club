@@ -3,11 +3,9 @@ import { HiOutlineFaceSmile, HiOutlineGif } from "react-icons/hi2";
 import data from "@emoji-mart/data";
 import Picker from "@emoji-mart/react";
 import GifPicker, { Theme } from "gif-picker-react";
-import axios from "axios";
 
 import { Context } from "@/context";
 import "./chat.scss";
-import config from "../../config.json";
 import { displayName } from "../utils";
 
 export default function PerfectLiveChat() {
@@ -18,7 +16,6 @@ export default function PerfectLiveChat() {
     msgReceived,
     setMsgReceived,
     msgData,
-    setMsgData,
     toggleMsgTab,
   } = useContext(Context);
   const [msgContent, setMsgContent] = useState<string>("");
@@ -40,17 +37,15 @@ export default function PerfectLiveChat() {
 
   const handleSendMsg = () => {
     if (msgContent.trim() !== '') {
-      socket.emit("sendMsg", { msgType: "normal", msgContent, userInfo: userInfo });
+      socket.emit("sendMessage", { message: msgContent, type: "text" });
       setMsgContent("");
-    } else {
-      console.log("message empty");
     }
     setEmojiPicker(false);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter' && !event.shiftKey) {
-      event.preventDefault(); // Prevent new line in the textarea
+      event.preventDefault();
       handleSendMsg();
     }
   };
@@ -58,10 +53,8 @@ export default function PerfectLiveChat() {
   const handleChooseGif = (item: any) => {
     let gif: any = { ...item };
     if (item) {
-      socket.emit("sendMsg", { msgType: "gif", msgContent: gif.url, userInfo: userInfo });
+      socket.emit("sendMessage", { message: gif.url, type: "gif" });
       setMsgContent("");
-    } else {
-      console.log("message empty");
     }
     setGifPicker(false);
   };
@@ -70,39 +63,11 @@ export default function PerfectLiveChat() {
     setMsgContent(`${msgContent}${emoji.native}`);
   };
 
-  const getAllChats = async (flag: boolean) => {
-    let response: any = await axios.post(
-      `${process.env.REACT_APP_DEVELOPMENT === "true"
-        ? config.development_api
-        : config.production_api
-      }/get-all-chat`
-    );
-    setMsgData(response?.data?.data || []);
-    if (flag === false) {
-      setMsgReceived(!msgReceived);
+  const handleLikeChat = (chatItem: any) => {
+    if (chatItem._id) {
+      socket.emit("likeMessage", { messageId: chatItem._id });
     }
   };
-
-  const handleLikeChat = async (chatItem: any) => {
-    let response = await axios.post(
-      `${process.env.REACT_APP_DEVELOPMENT === "true"
-        ? config.development_api
-        : config.production_api
-      }/like-chat`,
-      {
-        chatID: chatItem._id,
-        userId: userInfo.userId,
-      }
-    );
-    if (response?.data?.status) {
-      getAllChats(true);
-    }
-  };
-
-  useEffect(() => {
-    getAllChats(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <div className="chat-info-board">
