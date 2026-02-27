@@ -39,5 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+pnpm-lock.yaml
+pnpm-lock.yaml/**
+package.lock.json
+package.lock.json/**
+bun.lock
+bun.lock/**
 
 .vercel
