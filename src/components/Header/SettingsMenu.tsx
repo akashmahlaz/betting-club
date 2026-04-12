@@ -48,6 +48,8 @@ const Menu = ({ setHowto }: { setHowto: any }) => {
     toggleMsgTab,
     msgReceived,
     setMsgReceived,
+    logout,
+    isAuthenticated,
   } = React.useContext(Context);
   const [showDropDown, setShowDropDown] = useState<boolean>(false);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -304,6 +306,24 @@ const Menu = ({ setHowto }: { setHowto: any }) => {
                     </div>
                   );
                 })}
+                {isAuthenticated && (
+                  <>
+                    <div className="devider"></div>
+                    <div
+                      className="setting-dropdown-item"
+                      onClick={async () => {
+                        setShowDropDown(false);
+                        await logout();
+                      }}
+                      style={{ cursor: "pointer" }}
+                    >
+                      <div className="icon-section">
+                        <span style={{ color: "#e74c3c", fontSize: "18px", lineHeight: 1 }}>⏻</span>
+                        <span className="setting-title-text" style={{ color: "#e74c3c" }}>Sign Out</span>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>

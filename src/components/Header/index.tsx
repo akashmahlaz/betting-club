@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from "react";
 
 import SettingsMenu from "./SettingsMenu";
+import DepositModal from "../DepositModal";
 import { Context } from "@/context";
 
 // Image moved to public/images/logo.svg
 import "./header.scss";
 
 export default function Header() {
-  const { userInfo, msgTab } = React.useContext(Context);
+  const { userInfo, msgTab, isAuthenticated } = React.useContext(Context);
+  const [showDeposit, setShowDeposit] = React.useState(false);
 
   const [howto, setHowto] = React.useState<"howto" | "short" | "more" | "">(
     "howto"
@@ -39,12 +41,33 @@ export default function Header() {
                   }`}
               </span>
             </div>
+            {isAuthenticated && (
+              <button
+                onClick={() => setShowDeposit(true)}
+                title="Add Money"
+                style={{
+                  marginLeft: "8px",
+                  padding: "4px 12px",
+                  background: "#f39c12",
+                  color: "#000",
+                  border: "none",
+                  borderRadius: "6px",
+                  fontWeight: 700,
+                  fontSize: "13px",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                + Add Money
+              </button>
+            )}
             <div>
               <SettingsMenu setHowto={setHowto} />
             </div>
           </div>
         </div>
       </div>
+      {showDeposit && <DepositModal onClose={() => setShowDeposit(false)} />}
       {false && howto === "short" && (
         <div className="modal active">
           <div className="back" onClick={() => setHowto("howto")}></div>

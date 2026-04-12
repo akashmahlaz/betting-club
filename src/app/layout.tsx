@@ -1,12 +1,10 @@
 "use client";
-import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./globals.scss";
 import "./index.scss";
 import { Provider } from "@/context";
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { Toaster } from 'react-hot-toast';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,16 +30,13 @@ export default function RootLayout({
       >
         <Provider>
           {children}
-          <ToastContainer
+          <Toaster
             position="top-right"
-            autoClose={3000}
-            hideProgressBar={false}
-            newestOnTop={false}
-            closeOnClick
-            rtl={false}
-            pauseOnFocusLoss
-            draggable
-            pauseOnHover
+            toastOptions={{
+              duration: 3000,
+              style: { background: '#1a1d2e', color: '#fff', border: '1px solid #2c3150' },
+              error: { duration: 4000 },
+            }}
           />
         </Provider>
       </body>
